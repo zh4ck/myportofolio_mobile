@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/education_list_screen.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
@@ -25,6 +26,12 @@ class ItemCard extends StatelessWidget {
         await Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const ProjectFormPage()),
+        );
+        break;
+      case 'Lihat Edukasi':
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const EducationListScreen()),
         );
         break;
       case 'Tambah Edukasi':

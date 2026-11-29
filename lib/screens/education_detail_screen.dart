@@ -26,6 +26,12 @@ class EducationDetailScreen extends StatelessWidget {
                   education.institution,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
+                if (education.id != null) ...[
+                  const SizedBox(height: 16),
+                  Text('ID', style: Theme.of(context).textTheme.labelLarge),
+                  const SizedBox(height: 4),
+                  Text(education.id!),
+                ],
                 const SizedBox(height: 16),
                 Text('Jurusan', style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 4),
