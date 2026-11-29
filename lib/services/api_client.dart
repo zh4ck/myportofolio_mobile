@@ -30,7 +30,7 @@ class ApiClient {
       headers: const {'Accept': 'application/json'},
     );
     _ensureSuccess(response);
-    return (jsonDecode(response.body) as List<dynamic>)
+    return (jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>)
         .map((item) => Project.fromJson(item as Map<String, dynamic>))
         .toList();
   }
@@ -45,7 +45,9 @@ class ApiClient {
       body: jsonEncode(project.toJson()),
     );
     _ensureSuccess(response);
-    return Project.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+    return Project.fromJson(
+      jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+    );
   }
 
   Future<List<Education>> getEducations() async {
@@ -54,7 +56,7 @@ class ApiClient {
       headers: const {'Accept': 'application/json'},
     );
     _ensureSuccess(response);
-    return (jsonDecode(response.body) as List<dynamic>)
+    return (jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>)
         .map((item) => Education.fromJson(item as Map<String, dynamic>))
         .toList();
   }
@@ -70,7 +72,7 @@ class ApiClient {
     );
     _ensureSuccess(response);
     return Education.fromJson(
-      jsonDecode(response.body) as Map<String, dynamic>,
+      jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
     );
   }
 
@@ -84,7 +86,8 @@ class ApiClient {
       body: jsonEncode({'username': username, 'password': password}),
     );
     _ensureSuccess(response);
-    return (jsonDecode(response.body) as Map<String, dynamic>)['token']
+    return (jsonDecode(utf8.decode(response.bodyBytes))
+            as Map<String, dynamic>)['token']
         as String;
   }
 
@@ -104,7 +107,7 @@ class ApiClient {
 
   void _ensureSuccess(http.Response response) {
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw ApiException(response.statusCode, response.body);
+      throw ApiException(response.statusCode, utf8.decode(response.bodyBytes));
     }
   }
 

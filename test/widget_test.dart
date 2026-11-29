@@ -40,4 +40,34 @@ void main() {
     expect(find.widgetWithText(TextFormField, 'Nama pengguna'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Kata sandi'), findsOneWidget);
   });
+
+  testWidgets('education is public, opens detail, and protects adding', (
+    tester,
+  ) async {
+    final api = ApiClient(
+      baseUrl: 'http://example.test',
+      client: MockClient((request) async {
+        expect(request.url.path, '/api/v1/education/');
+        expect(request.headers.containsKey('authorization'), isFalse);
+        return http.Response(
+          '[{"id":"edu-1","institution":"Universitas Indonesia","major":"Informatika","started_at":"2025-08-01"}]',
+          200,
+        );
+      }),
+    );
+    addTearDown(api.dispose);
+    await tester.pumpWidget(MyApp(apiClient: api));
+    await tester.tap(find.text('Lihat Edukasi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Universitas Indonesia'));
+    await tester.pumpAndSettle();
+    expect(find.text('edu-1'), findsOneWidget);
+    expect(find.text('Informatika'), findsOneWidget);
+    expect(find.text('2025-08-01'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tambah Edukasi'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, 'Nama pengguna'), findsOneWidget);
+  });
 }
