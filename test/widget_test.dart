@@ -57,6 +57,7 @@ void main() {
     );
     addTearDown(api.dispose);
     await tester.pumpWidget(MyApp(apiClient: api));
+    await tester.ensureVisible(find.text('Lihat Edukasi'));
     await tester.tap(find.text('Lihat Edukasi'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Universitas Indonesia'));
