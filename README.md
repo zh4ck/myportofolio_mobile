@@ -1,5 +1,7 @@
 # Myportofolio Mobile Edition
 
+[![CI](https://github.com/zh4ck/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/zh4ck/myportofolio_mobile/actions/workflows/main.yaml)
+
 Nama  : Zayyan Ramadzaki Firdaus
 
 NPM   : 2506550955
@@ -8,14 +10,25 @@ Kelas : PBP F
 
 ## Requirements & Installation
 
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
+[![Django](https://img.shields.io/badge/Backend-Django-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![DRF](https://img.shields.io/badge/API-Django%20REST%20Framework-red)](https://www.django-rest-framework.org/)
+
 1. Instal [Flutter SDK](https://docs.flutter.dev/get-started/install). Periksa environment dengan `flutter doctor`.
 2. Clone repositori ini, lalu masuk ke direktori proyek.
 3. Jalankan `flutter pub get`, lalu `dart run build_runner build --delete-conflicting-outputs` untuk menghasilkan serialisasi model.
-4. Jalankan backend Django dan migrasinya. Gunakan `flutter run` untuk emulator Android, atau `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000` untuk Chrome.
-5. Untuk perangkat fisik, jalankan `adb reverse tcp:8000 tcp:8000`, lalu `flutter run --dart-define=API_BASE_URL=http://localhost:8000`. Untuk server terpasang, ganti URL dengan URL HTTPS server.
+4. Jalankan `flutter run` untuk menggunakan backend yang sudah di deploy. Untuk memakai backend lokal, jalankan Django dan migrasinya, lalu gunakan `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000` pada emulator Android atau `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000` pada Chrome.
+5. Untuk perangkat fisik dengan backend lokal, jalankan `adb reverse tcp:8000 tcp:8000`, lalu `flutter run --dart-define=API_BASE_URL=http://localhost:8000`.
 6. Jalankan `flutter analyze` dan `flutter test` untuk memeriksa aplikasi.
 
-Daftar proyek dan edukasi dapat dibaca tanpa login. Penambahan data memerlukan akun superuser; token disimpan dalam memori sampai logout atau aplikasi ditutup. Untuk build APK CI yang terhubung ke backend terpasang, atur variabel GitHub Actions `API_BASE_URL` tanpa garis miring di akhir; tanpa variabel ini APK menggunakan alamat emulator lokal.
+Daftar proyek dan edukasi dapat dibaca tanpa login. Penambahan data memerlukan akun superuser; token disimpan dalam memori sampai logout atau aplikasi ditutup.
+
+Backend Django tersedia di [repositori backend](https://github.com/zh4ck/myportofolio) dan [server yang sudah di deploy](https://zayyan-ramadzaki-myportofolio.pws.cs.ui.ac.id/). Endpoint publik edukasi dapat diperiksa di [`/api/v1/education/`](https://zayyan-ramadzaki-myportofolio.pws.cs.ui.ac.id/api/v1/education/). Untuk menjalankan backend secara lokal, ikuti setup di repositori tersebut, jalankan migrasi dan `python manage.py runserver`, lalu buat akun superuser untuk mencoba penambahan data. Pada emulator Android, `http://10.0.2.2:8000` mengarah ke komputer host. Penggunaan Flutter web lintas origin memerlukan konfigurasi CORS yang sesuai di backend, termasuk origin aplikasi.
+
+Untuk memeriksa integrasi, buka **Lihat Edukasi** tanpa login, pilih salah satu entri untuk melihat detail, lalu pilih **Tambah Edukasi** dan login. Setelah menyimpan, daftar akan dimuat ulang. Periksa juga data di halaman Django. Untuk mencoba sesi kedaluwarsa, hapus token di Django Admin saat masih login di aplikasi lalu simpan formulir. Aplikasi akan menghapus sesi lokal dan meminta login kembali.
+
+APK dapat diunduh dari artefak `app-release-apk` pada [hasil GitHub Actions](https://github.com/zh4ck/myportofolio_mobile/actions). Secara default APK menggunakan backend yang sudah di deploy. Untuk mengganti alamat backend pada APK CI, atur variabel GitHub Actions `API_BASE_URL` tanpa garis miring di akhir.
 
 ## Progres mingguan
 
@@ -32,6 +45,8 @@ Pengerjaan **Tugas 7** dibantu Google Overview melalui Google Search. Dipergunak
 Untuk **Tugas 8**, saya menggunakan DeepSeek v4.1 Flash untuk menjelaskan beberapa konsep yang masih belum saya pahami sepenuhnya seperti perbedaan `pushReplacement` dengan `pop` dan peran `GlobalKey<FormState>`. Instruksi yang saya berikan seputar menjelaskan apa perbedaan antara keduanya, bagaimana penggunaannya, dan penyelerasan pemahaman. Percakapn dapat dilihat [di sini](https://chat.deepseek.com/share/cpwxdrz371n1jluerk).
 
 AI tidak selalu benar dan bisa saja menggunakan context atau pengetahuan yang sudah kadaluarsa/outdated atau yang terparahnya tidak tersedia (hallucination). Sehingga manusia tetap diperlukan untuk memeriksa kembali jawaban yang diberikan oleh Generative AI, seperti memeriksa langsung pada dokumentasi resmi Flutter, atau melihat arsip atau repository developer lain yang sudah terverifikasi. Dokumentasi Flutter yang saya gunakan dapat diakses [di sini](https://docs.flutter.dev/cookbook/navigation/navigation-basics).
+
+Untuk **Tugas 9**, saya menggunakan Google Overview melalui Google Search untuk membantu saya menjelaskan dan memperbaiki terkait implementasi CI yang sebelumnya gagal dikarenakan saya lupa menambahkan tests terkait dengan widget bagian "Lihat Edukasi" yang menyebabkan CI gagal karena tests tidak terpenuhi. Hasilnya tetap perlu ditinjau dan diuji oleh saya, sehingga pada akhirnya CI berhasil dijalankan dan tests passed semua.
 
 ## Pertanyaan reflektif
 
@@ -80,3 +95,13 @@ AI tidak selalu benar dan bisa saja menggunakan context atau pengetahuan yang su
 3. Saya menyusun input secara vertikal dengan `Column` karena field edukasi dibaca dan diisi satu per satu. `Padding` memberi ruang di sekitar formulir, sementara `SizedBox` memberi jarak antar input dan tombol supaya tidak terlalu berdesakan. Saat layar pendek atau keyboard muncul, `SingleChildScrollView` memungkinkan isi digulir sampai tombol Simpan tetap bisa dijangkau.
 
 4. `GlobalKey<FormState>` memberikan akses ke state formulir dari tombol Simpan. Saat tombol ditekan, `validate()` menjalankan validator setiap input dan menampilkan pesan pada kolom yang salah, dialog baru muncul kalau semuanya valid. Misalnya, institusi yang hanya berisi spasi ditolak karena setelah `trim()` nilainya kosong. Untuk tanggal mulai saya menggunakan `showDatePicker` supaya pilihan tanggal lebih mudah dan dibatasi dari tahun 1900 sampai hari ini. Walaupun begitu, pemilihan tanggal saja belum cukup karena pengguna bisa menutup picker tanpa memilih apa pun, jadi validator tetap memeriksa apakah tanggal sudah diisi.
+
+### Tugas 9
+
+1. `@JsonSerializable(fieldRename: FieldRename.snake)` membuat konversi nama field Dart ke format JSON yang dipakai DRF secara konsisten. Misalnya `startedAt` dikirim sebagai `started_at`, bukan `startedAt` yang bisa membuat server menolak data atau tidak menerima tanggal mulai. `@JsonKey(includeToJson: false)` mencegah `id` yang dibuat server ikut dikirim saat membuat Education. Model juga memberikan tipe yang jelas dan satu tempat untuk konversi, jadi widget tidak perlu menyusun `Map<String, dynamic>` sendiri di setiap pemanggilan.
+
+2. `build()` bisa dipanggil berkali kali ketika state atau parent berubah. Jika Future dibuat di sana, setiap rebuild bisa memulai GET baru, membuat loading muncul lagi dan menghasilkan request yang tidak diperlukan. Dengan inisialisasi di `initState()`, Future yang sama dipakai sampai pengguna meminta refresh atau retry. `ApiException` menyimpan status dan pesan kegagalan, sehingga UI bisa membedakan 401 dari error lain dan memberi respons yang tepat. Kalau semuanya dikembalikan sebagai `null`, daftar kosong dan kegagalan server sulit dibedakan.
+
+3. `SessionAuthentication` menggunakan session yang disimpan server dan cookie dari browser, serta memerlukan perlindungan CSRF untuk operasi yang mengubah data. `TokenAuthentication` menggunakan token di header `Authorization: Token <key>`, sehingga aplikasi Flutter tidak perlu bergantung pada cookie dan alur CSRF browser. Backend tetap mengaktifkan session supaya halaman web Django dan admin tetap dapat digunakan seperti sebelumnya. Token tetap harus dilindungi dan dikirim melalui HTTPS saat backend di deploy. Di aplikasi ini token hanya disimpan dalam memori dan hilang saat aplikasi ditutup.
+
+4. Job `build` memakai `very_good_workflows` untuk memasang dependensi, menjalankan setup code generation, memeriksa format `lib` dan `test`, menjalankan `flutter analyze`, serta menjalankan tes dengan laporan coverage. Batas coverage pada workflow ini disetel ke 0, jadi CI tidak menjamin persentase minimum yang tinggi. Setelah job tersebut berhasil, `build_apk` memasang Flutter dan dependensi, menghasilkan file model lagi, membangun APK release, lalu mengunggahnya sebagai `app-release-apk`. File `*.g.dart` tidak disimpan di Git karena merupakan hasil generasi yang bisa dibuat ulang dari model dan dependensinya. CI tetap membutuhkannya, jadi kedua job menjalankan `build_runner` sebelum analisis atau build.
